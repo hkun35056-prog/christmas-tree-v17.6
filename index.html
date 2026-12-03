@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas Tree v17.6 🎄</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: radial-gradient(ellipse at center, #0b1e3a 0%, #030714 70%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    overflow: hidden;
+    font-family: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+
+  .ground {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 90px;
+    background: linear-gradient(to bottom, #dcecf5 0%, #ffffff 100%);
+    border-radius: 50% 50% 0 0 / 22px 22px 0 0;
+  }
+
+  .tree-wrap {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .star {
+    position: relative;
+    z-index: 3;
+    font-size: 46px;
+    color: #ffd700;
+    text-shadow: 0 0 18px #ffdf00, 0 0 36px #ffb300;
+    animation: twinkle 1.1s ease-in-out infinite alternate;
+    transform-origin: center;
+    margin-bottom: -8px;
+  }
+  @keyframes twinkle {
+    0%   { opacity: .55; transform: scale(.82) rotate(-4deg); }
+    100% { opacity: 1;   transform: scale(1.08) rotate(4deg); }
+  }
+
+  .tree {
+    position: relative;
+    width: 0;
+    height: 0;
+  }
+  .layer {
+    position: relative;
+    width: 0;
+    height: 0;
+    margin: 0 auto;
+  }
+  .l1 {
+    border-left: 120px solid transparent;
+    border-right: 120px solid transparent;
+    border-bottom: 150px solid #0f7a3d;
+  }
+  .l2 {
+    border-left: 100px solid transparent;
+    border-right: 100px solid transparent;
+    border-bottom: 130px solid #14954a;
+    margin-top: -46px;
+  }
+  .l3 {
+    border-left: 82px solid transparent;
+    border-right: 82px solid transparent;
+    border-bottom: 112px solid #1ab05a;
+    margin-top: -44px;
+  }
+  .trunk {
+    width: 34px;
+    height: 62px;
+    background: linear-gradient(to right, #6b3d1f, #8b5a2b, #5e351b);
+    border-radius: 4px 4px 6px 6px;
+    margin-top: -6px;
+    z-index: 2;
+  }
+
+  .light {
+    position: absolute;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    box-shadow: 0 0 10px currentColor;
+    animation: blink 1.4s ease-in-out infinite alternate;
+  }
+  @keyframes blink {
+    0%   { opacity: .45; transform: scale(.85); }
+    100% { opacity: 1;   transform: scale(1.05); }
+  }
+
+  .snow {
+    position: fixed;
+    top: -20px;
+    color: #ffffff;
+    text-shadow: 0 0 4px rgba(255,255,255,.6);
+    animation: fall linear infinite;
+    user-select: none;
+    pointer-events: none;
+    z-index: 5;
+  }
+  @keyframes fall {
+    to { top: 105vh; }
+  }
+
+  .greeting {
+    position: absolute;
+    top: 8vh;
+    z-index: 6;
+    color: #fff7d6;
+    font-size: clamp(20px, 4vw, 34px);
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-align: center;
+    text-shadow: 0 0 12px rgba(255,180,0,.55);
+    animation: breathe 2.6s ease-in-out infinite;
+  }
+  @keyframes breathe {
+    0%, 100% { opacity: .85; transform: translateY(0); }
+    50%      { opacity: 1;   transform: translateY(-4px); }
+  }
+</style>
+</head>
+<body>
+  <div class="greeting">🎅 Merry Christmas 🎁</div>
+
+  <div class="tree-wrap">
+    <div class="star">★</div>
+    <div class="tree">
+      <div class="layer l1">
+        <span class="light" style="top:50px; left:-95px; color:#ff2d2d; background:#ff2d2d;"></span>
+        <span class="light" style="top:85px; left:-30px; color:#ffd700; background:#ffd700;"></span>
+        <span class="light" style="top:110px; left:45px; color:#2db7ff; background:#2db7ff;"></span>
+        <span class="light" style="top:70px; left:70px; color:#ff5bd1; background:#ff5bd1;"></span>
+      </div>
+      <div class="layer l2">
+        <span class="light" style="top:35px; left:-70px; color:#ffd700; background:#ffd700;"></span>
+        <span class="light" style="top:60px; left:-15px; color:#ff2d2d; background:#ff2d2d;"></span>
+        <span class="light" style="top:90px; left:40px; color:#2dff7d; background:#2dff7d;"></span>
+        <span class="light" style="top:45px; left:65px; color:#2db7ff; background:#2db7ff;"></span>
+      </div>
+      <div class="layer l3">
+        <span class="light" style="top:30px; left:-55px; color:#ff5bd1; background:#ff5bd1;"></span>
+        <span class="light" style="top:55px; left:-5px; color:#ffd700; background:#ffd700;"></span>
+        <span class="light" style="top:80px; left:35px; color:#ff2d2d; background:#ff2d2d;"></span>
+      </div>
+    </div>
+    <div class="trunk"></div>
+  </div>
+
+  <div class="ground"></div>
+
+  <script>
+    function createSnow() {
+      const snow = document.createElement('div');
+      snow.className = 'snow';
+      snow.textContent = '❄';
+      snow.style.left = Math.random() * 100 + 'vw';
+      snow.style.fontSize = (Math.random() * 12 + 10) + 'px';
+      snow.style.animationDuration = (Math.random() * 3 + 3) + 's';
+      snow.style.opacity = Math.random() * 0.6 + 0.4;
+      document.body.appendChild(snow);
+      setTimeout(() => snow.remove(), 6500);
+    }
+    setInterval(createSnow, 180);
+  </script>
+</body>
+</html>
